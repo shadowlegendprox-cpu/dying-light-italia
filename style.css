@@ -1,0 +1,547 @@
+/* =========================================
+   Dying Light Italia - foglio di stile
+   Palette: notte blu, luce UV, lampioni al sodio
+   ========================================= */
+
+:root {
+  --night: #121735;      /* sfondo principale: cielo di notte */
+  --night-deep: #0C1026; /* fasce più scure */
+  --night-soft: #1C2452; /* superfici rialzate */
+  --moon: #E9E7F2;       /* testo principale */
+  --fog: #A3A7C7;        /* testo secondario */
+  --uv: #8F6BFF;         /* luce UV (accento principale) */
+  --uv-glow: #C3B2FF;
+  --sodium: #F2A33A;     /* lampioni arancioni (accento secondario) */
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  --max: 1120px;
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--moon);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sodium);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--sodium);
+  color: var(--night-deep);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.25rem var(--pad);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--night-deep);
+  background: var(--sodium);
+  padding: 0.2rem 0.45rem;
+  transform: skewX(-8deg);
+}
+
+.brand-name {
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--fog);
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover {
+  color: var(--moon);
+}
+
+.site-nav .nav-cta {
+  color: var(--moon);
+  border: 1px solid var(--uv);
+  padding: 0.45rem 0.9rem;
+}
+
+.site-nav .nav-cta:hover {
+  background: var(--uv);
+}
+
+/* ---------- Bottoni ---------- */
+
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid transparent;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.btn-uv {
+  background: var(--uv);
+  color: #fff;
+}
+
+.btn-uv:hover {
+  box-shadow: 0 0 28px rgba(143, 107, 255, 0.6);
+}
+
+.btn-ghost {
+  border-color: var(--fog);
+  color: var(--moon);
+}
+
+.btn-ghost:hover {
+  border-color: var(--moon);
+}
+
+/* ---------- Hero con torcia UV ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(3rem, 10vw, 7rem) var(--pad) 0;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* La scritta nascosta: si vede solo dove punta la torcia */
+.hero-uv {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: var(--pad);
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 13vw, 10rem);
+  line-height: 0.9;
+  color: var(--uv-glow);
+  text-shadow: 0 0 30px var(--uv);
+  pointer-events: none;
+  user-select: none;
+
+  /* La maschera è un cerchio: mostra la scritta solo dove c'è la "luce" */
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 35%, transparent);
+  mask-image: radial-gradient(circle closest-side, #000 35%, transparent);
+  -webkit-mask-size: 360px 360px;
+  mask-size: 360px 360px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 75% 35%;
+  mask-position: 75% 35%;
+  animation: torch-text 9s ease-in-out infinite alternate;
+}
+
+/* Alone viola della torcia: si muove insieme alla maschera */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle closest-side, rgba(143, 107, 255, 0.2), transparent) no-repeat;
+  background-size: 460px 460px;
+  background-position: 75% 35%;
+  pointer-events: none;
+  animation: torch-glow 9s ease-in-out infinite alternate;
+}
+
+/* La torcia "cerca" da sinistra a destra, avanti e indietro */
+@keyframes torch-text {
+  0%   { -webkit-mask-position: 45% 25%; mask-position: 45% 25%; }
+  50%  { -webkit-mask-position: 80% 55%; mask-position: 80% 55%; }
+  100% { -webkit-mask-position: 98% 30%; mask-position: 98% 30%; }
+}
+
+@keyframes torch-glow {
+  0%   { background-position: 45% 25%; }
+  50%  { background-position: 80% 55%; }
+  100% { background-position: 98% 30%; }
+}
+
+.hero-content {
+  position: relative;
+  max-width: 40rem;
+}
+
+.hero-title {
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  margin-bottom: 1.75rem;
+}
+
+.hero-title span {
+  display: block;
+}
+
+.hero-title span:nth-child(2),
+.hero-title span:nth-child(3) {
+  color: var(--uv-glow);
+}
+
+.hero-text {
+  color: var(--fog);
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Barra del ciclo giorno/notte in fondo all'hero */
+.cycle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 1.2fr 3.8fr;
+  margin-top: 4rem;
+  font-size: 0.8rem;
+  color: var(--fog);
+}
+
+.cycle span {
+  padding-top: 0.6rem;
+  border-top: 4px solid var(--phase);
+}
+
+.cycle-day {
+  --phase: #6F7499;
+}
+
+.cycle-dusk {
+  --phase: var(--sodium);
+}
+
+.cycle-night {
+  --phase: var(--uv);
+  color: var(--uv-glow);
+}
+
+/* ---------- Sezioni ---------- */
+
+.section {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 6.5rem) var(--pad);
+}
+
+/* Chi siamo */
+.about {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.about-text p {
+  max-width: 36rem;
+  color: var(--fog);
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-left: 2px solid var(--sodium);
+}
+
+.facts div {
+  padding: 1rem 1.25rem;
+}
+
+.facts dt {
+  font-size: 0.85rem;
+  color: var(--fog);
+}
+
+.facts dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+/* Attività */
+.activities {
+  border-top: 1px solid var(--night-soft);
+}
+
+.activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.activity-list li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 18rem) 1fr;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--night-soft);
+}
+
+.activity-list h3 {
+  color: var(--sodium);
+}
+
+.activity-list p {
+  margin: 0;
+  color: var(--fog);
+  max-width: 38rem;
+}
+
+/* Giochi */
+.games {
+  background: var(--night-deep);
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.games h2,
+.game-row {
+  max-width: var(--max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.game-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.game {
+  padding: 2rem 1.5rem;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.game h3 {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.game p {
+  margin: 0;
+  color: var(--fog);
+}
+
+/* Ogni gioco ha il suo "cielo" */
+.game-1 {
+  background: linear-gradient(to top, var(--night-soft), #3A2A1A);
+}
+
+.game-2 {
+  background: linear-gradient(to top, var(--night-soft), #243A4A);
+}
+
+.game-3 {
+  background: linear-gradient(to top, var(--night-soft), #2E3A22);
+}
+
+/* Regole */
+.rules-intro {
+  color: var(--fog);
+  max-width: 36rem;
+}
+
+.rule-list {
+  margin: 2rem 0 0;
+  padding-left: 1.5rem;
+  max-width: 46rem;
+}
+
+.rule-list li {
+  padding: 0.6rem 0 0.6rem 0.5rem;
+  color: var(--fog);
+}
+
+.rule-list li::marker {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--uv-glow);
+}
+
+.rule-list strong {
+  color: var(--moon);
+  font-weight: 600;
+}
+
+/* CTA finale */
+.join {
+  text-align: center;
+  padding: clamp(4rem, 10vw, 7rem) var(--pad);
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(143, 107, 255, 0.35), transparent 60%),
+    var(--night-deep);
+}
+
+.join h2 {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+}
+
+.join p {
+  color: var(--fog);
+  margin-bottom: 2rem;
+}
+
+/* Footer */
+.site-footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--fog);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 760px) {
+  .site-nav a:not(.nav-cta) {
+    display: none;
+  }
+
+  .about,
+  .game-row {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-list li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  /* Su telefono la scritta coprirebbe i bottoni, quindi niente torcia */
+  .hero-uv,
+  .hero::before {
+    display: none;
+  }
+
+  .cycle {
+    grid-template-columns: 2fr 1fr 2fr;
+  }
+
+  .game {
+    min-height: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-uv,
+  .hero::before {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
